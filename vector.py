@@ -10,7 +10,7 @@ class Vector:
         if data == None:
             self._vector = []
         else:
-            self._vector = list(data) # list(data) makes a copy of data, so no change to _vector affects data
+            self._vector = [float(dimension) for dimension in data] # list(data) makes a copy of data, so no change to _vector affects data
 
     def __str__(self):
         return_string = ""
@@ -39,13 +39,23 @@ class Vector:
             new_vector.append(dimension*scalar)
         return Vector(new_vector)
 
-    def add(self, other_vector: Vector):
+    def add(self, other_vector):
         new_vector = []
+        if isinstance(other_vector, Vector) == False:
+            raise TypeError
+        elif len(self._vector) != other_vector.dim():
+            raise ValueError
+        
         for i in range(len(self._vector)):
             new_vector.append(self._vector[i] + other_vector.get(i))
         return Vector(new_vector)
 
-    def equals(self, other_vector: Vector):
+    def equals(self, other_vector):
+        if isinstance(other_vector, Vector) == False:
+            return False
+        elif len(self._vector) != other_vector.dim():
+            return False
+        
         equals_flag = True
         for i in range(len(self._vector)):
             if self._vector[i] != other_vector.get(i):
@@ -62,9 +72,11 @@ class Vector:
 # added = vector1.add(vector2)
 # print(added)
 
-vector1 = Vector([1, 2, 3])
-vector2 = Vector([1, 2, 3])
-print(vector1.equals(vector2))
-vector3 = Vector([0, 2, 0])
-print(vector3.equals(vector1))
-print(vector1 == vector2)
+# vector1 = Vector([1, 2, 3])
+# vector2 = Vector([1, 2, 3])
+# print(vector1.equals(vector2))
+# vector3 = Vector([0, 2, 0])
+# print(vector3.equals(vector1))
+# print(vector1 == vector2)
+
+print(str(Vector([1, 2, 3])))
